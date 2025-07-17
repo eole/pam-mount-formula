@@ -76,7 +76,12 @@ See pam_mount.conf(5) for a description.
     <mntoptions require="nosuid,nodev" />
 
     <!-- requires ofl from hxtools to be present -->
-    <logout wait="0" hup="no" term="no" kill="no" />
+    <logout{{ {"wait": pam_mount.get("logout_wait", 1000000) | int,
+	        "hup": "yes",
+	        "term":"yes",
+	        "kill": "yes"
+               }
+               | xmlattr }} />
 
 
     <!-- pam_mount parameters: Volume-related -->
